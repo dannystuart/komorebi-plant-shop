@@ -1,0 +1,331 @@
+.bag-workshop,
+.miniature,
+.go-make,
+.personal,
+.forms button,
+.finishes button,
+.finishes span,
+.spin-text,
+.leave-wheel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bag-workshop {
+  gap: 13px;
+  text-align: left;
+}
+.miniature {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  color: #fff7db;
+  box-shadow:
+    inset 1.5px 1.5px 2px #fffff92e,
+    inset -1px -2px 2px #3323112e;
+}
+.bag-workshop strong,
+.bag-workshop small {
+  display: block;
+}
+.bag-workshop small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 730;
+}
+.go-make,
+.personal {
+  border-radius: 50px;
+  padding: 7px 13px;
+  font-weight: 850;
+  gap: 6px;
+  color: var(--jade);
+  background: #e6e9d6;
+  margin-left: auto;
+  font-size: 14px;
+}
+.personal {
+  margin: 13px auto 0;
+  width: 100%;
+  padding: 11px;
+}
+.craft,
+.spin-wheel {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  outline: none;
+}
+.craft {
+  --sheet: min(45.6vw, 374px);
+  --gap: min(3vw, 24px);
+  --pad: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--gap);
+}
+.spin-wheel {
+  cursor: grab;
+  touch-action: none;
+}
+.spin-wheel:active {
+  cursor: grabbing;
+}
+.spin-text {
+  gap: 6px;
+  position: absolute;
+  bottom: var(--bottom);
+  left: calc((100% - var(--sheet)) * 0.5);
+  transform: translateX(-50%);
+  color: var(--paper);
+  background: #301d16aa;
+  border-radius: 44px;
+  font-size: 13px;
+  padding: 8px 15px;
+  pointer-events: none;
+}
+.craft .craft-panel {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--sheet) - var(--gap));
+  max-height: calc(100dvh - 2 * var(--gap));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--pad) var(--pad) 8px;
+}
+.craft-panel > * {
+  flex-shrink: 0;
+}
+.craft-title h2 {
+  font-family: var(--title);
+  font-size: 25px;
+}
+.design h3 {
+  font-size: 14px;
+  font-weight: 900;
+  margin: 15px 0 7px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.design h3 span {
+  font-weight: 710;
+  color: var(--muted);
+}
+.forms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.forms button {
+  border-radius: 15px;
+  gap: 4px;
+  flex-direction: column;
+  height: 68px;
+  color: #526454;
+  font-weight: 800;
+  background: #f2ecd9;
+  box-shadow: inset 0 0 0 1px #8f815b22;
+  font-size: 13px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.motifs button {
+  height: 62px;
+}
+.forms button[aria-pressed='true'] {
+  color: #185244;
+  background: #e7ecd4;
+  box-shadow: inset 0 0 0 2px #376755;
+}
+.finishes {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+}
+.finishes button {
+  border-radius: 50%;
+  height: auto;
+  aspect-ratio: 1;
+  width: min(15.3%, 45px);
+  color: #fffce6;
+  transition: transform 0.16s;
+}
+.finishes button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px #295645;
+}
+.finishes .firefly span {
+  background-image:
+    radial-gradient(circle at 30% 27%, #ffeba4 0 6%, transparent 8%),
+    radial-gradient(circle at 76% 51%, #ffc561 0 4%, transparent 6%),
+    radial-gradient(circle at 40% 72%, #fff7b2 0 3%, transparent 5%),
+    linear-gradient(162deg, #183858 25%, #338680);
+}
+.finishes span {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  box-shadow:
+    inset -2px -3px 6px #5d310f21,
+    inset 1px 3px 4px #f9ffd258;
+}
+.craft .cta {
+  margin: 23px 0 3px 0;
+  height: 46px;
+}
+.leave-wheel {
+  margin: auto;
+  font-size: 14px;
+  height: 39px;
+  font-weight: 830;
+  color: var(--jade);
+}
+@media (hover: hover) {
+  .forms button:hover,
+  .personal:hover,
+  .go-make:hover {
+    background: #e7e6c8;
+  }
+  .finishes button:hover {
+    transform: scale(1.07);
+  }
+  .leave-wheel:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (max-width: 739px) and (orientation: portrait), (max-height: 612px) {
+  .craft {
+    --gap: 12px;
+    --pad: 16px;
+  }
+  .craft-title h2 {
+    font-size: 21px;
+  }
+  .craft .craft-panel {
+    border-radius: 24px;
+    padding: 12px var(--pad) 4px;
+  }
+  .design h3 {
+    margin: 8px 0 5px;
+    font-size: 13px;
+  }
+  .forms button {
+    height: 44px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .forms svg {
+    width: 22px;
+  }
+  .motifs svg {
+    width: 18px;
+  }
+  .finishes button {
+    width: min(15.2%, 40px);
+    height: auto;
+  }
+  .craft .cta {
+    margin: 15px 0 4px;
+    height: 41px;
+  }
+  .leave-wheel {
+    height: 34px;
+  }
+}
+@media (max-width: 739px) and (orientation: portrait) {
+  .craft {
+    align-items: flex-end;
+    justify-content: center;
+    --sheet: min(52.5dvh, 394px);
+  }
+  .craft .craft-panel {
+    width: min(410px, 100%);
+    max-height: calc(var(--sheet) - var(--gap) + 10px);
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+  .spin-text {
+    left: 50%;
+    bottom: calc(var(--sheet) + env(safe-area-inset-bottom));
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}
+@media (max-width: 365px), (orientation: landscape) and (max-width: 702px) {
+  .craft {
+    --gap: 8px;
+    --pad: 12px;
+  }
+  .forms button {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .forms svg {
+    width: 17px;
+  }
+  .craft .cta {
+    font-size: 14px;
+    padding: 0 13px;
+    gap: 4px;
+  }
+}
+@media (max-height: 376px), (max-height: 695px) and (orientation: portrait) {
+  .craft .craft-panel {
+    padding-top: 8px;
+  }
+  .forms button {
+    height: 37px;
+  }
+  .craft .cta {
+    height: 37px;
+    margin-top: 10px;
+  }
+  .design h3 {
+    margin: 3px 0;
+  }
+  .leave-wheel {
+    height: 32px;
+  }
+}
+
+@media (max-height: 604px) and (orientation: portrait) {
+  .craft {
+    --sheet: 53.6dvh;
+    --gap: 7px;
+  }
+  .design h3 {
+    margin: 2px 0;
+  }
+  .spin-text {
+    bottom: calc(var(--sheet) + 8px + env(safe-area-inset-bottom));
+  }
+  .craft .craft-panel {
+    padding-bottom: 3px;
+  }
+}
+@media (orientation: landscape) and (max-height: 340px) {
+  .craft {
+    --gap: 6px;
+  }
+  .design h3 {
+    margin: 2px 0;
+  }
+  .forms button {
+    height: 35px;
+  }
+  .craft .craft-panel {
+    padding-top: 6px;
+    padding-bottom: 3px;
+  }
+  .finishes button {
+    max-width: 35px;
+  }
+  .design .forms button {
+    gap: 2px;
+  }
+  .spin-text {
+    bottom: 10px;
+  }
+}

@@ -1,0 +1,10 @@
+.checks/
+.git/
+.vercel/
+node_modules/
+node_modules.nosync/
+dist/
+web-dist/
+*.local
+.env*
+.DS_Store
