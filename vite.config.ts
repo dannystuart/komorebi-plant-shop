@@ -3,21 +3,16 @@ import { defineConfig, type Plugin } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
-// The public page can preload its lighting data and share a small preview.
-// The downloadable build still embeds every resource in one offline file.
+// Only the public page needs a share card. Its renderer loads both lighting
+// maps in parallel. Preloading them here as well doubles requests on WebKit.
 const site = 'https://komorebi-plant-shop.vercel.app/'
 const title = 'Komorebi · A miniature 3D plant shop'
 const description = 'Shake the cherry tree, shape a pot upstairs and watch the lanterns come on at dusk.'
 const alt = 'A tiny two-storey plant shop beside a pink cherry tree, with Sumi waiting outside.'
 const share: Plugin = {
   name: 'komorebi-web',
-  transformIndexHtml(_, { bundle }) {
-    const lighting = Object.keys(bundle ?? {}).filter((file) => file.endsWith('.gz'))
+  transformIndexHtml() {
     return [
-      ...lighting.map((file) => ({
-        tag: 'link',
-        attrs: { rel: 'preload', as: 'fetch', crossorigin: 'anonymous', href: '/' + file },
-      })),
       { tag: 'link', attrs: { rel: 'canonical', href: site } },
       ...Object.entries({
         'og:type': 'website',
